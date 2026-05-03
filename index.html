@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Magyar Érettségi – Elemzési Szempontok</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0F0E0C;
+  --surface: #1A1916;
+  --surface2: #232119;
+  --border: rgba(255,255,255,0.07);
+  --text: #F0EBE0;
+  --text2: #9E9688;
+  --text3: #5C5749;
+  --vers: #D4A857;
+  --vers-dim: rgba(212,168,87,0.12);
+  --novella: #7BBFA8;
+  --novella-dim: rgba(123,191,168,0.12);
+  --accent: #C96B3A;
+  --radius: 14px;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--bg);
+  font-family: 'Outfit', sans-serif;
+  color: var(--text);
+  min-height: 100vh;
+  line-height: 1.6;
+}
+
+/* subtle dot grid */
+body::before {
+  content: '';
+  position: fixed; inset: 0;
+  background-image: radial-gradient(circle, rgba(255,255,255,0.03) 1px, transparent 1px);
+  background-size: 28px 28px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.wrapper {
+  position: relative; z-index: 1;
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 0 1.5rem 4rem;
+}
+
+/* HEADER */
+header {
+  padding: 3.5rem 0 2.5rem;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 2.5rem;
+}
+
+.site-logo {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+.site-logo em {
+  font-style: italic;
+  color: var(--vers);
+}
+.site-sub {
+  font-size: 13px;
+  color: var(--text3);
+  margin-top: 6px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.header-badge {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+}
+.badge-pill {
+  font-size: 11px;
+  font-weight: 500;
+  padding: 4px 12px;
+  border-radius: 20px;
+  letter-spacing: 0.05em;
+}
+.pill-vers { background: var(--vers-dim); color: var(--vers); }
+.pill-novella { background: var(--novella-dim); color: var(--novella); }
+
+/* TABS */
+.tab-bar {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 2rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 5px;
+}
+
+.tab-btn {
+  flex: 1;
+  padding: 10px 20px;
+  border-radius: 9px;
+  font-family: 'Outfit', sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  border: none;
+  background: transparent;
+  color: var(--text3);
+  transition: all 0.2s ease;
+  letter-spacing: 0.01em;
+}
+.tab-btn:hover { color: var(--text2); }
+.tab-btn.active-vers {
+  background: var(--vers-dim);
+  color: var(--vers);
+  border: 1px solid rgba(212,168,87,0.2);
+}
+.tab-btn.active-novella {
+  background: var(--novella-dim);
+  color: var(--novella);
+  border: 1px solid rgba(123,191,168,0.2);
+}
+
+/* TAB PANELS */
+.tab-panel { display: none; }
+.tab-panel.active { display: block; animation: fadeIn 0.25s ease; }
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* SECTION CARDS */
+.section-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  margin-bottom: 12px;
+  overflow: hidden;
+}
+
+.section-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 1.1rem 1.4rem;
+  cursor: pointer;
+  user-select: none;
+  transition: background 0.15s;
+}
+.section-header:hover { background: rgba(255,255,255,0.02); }
+
+.section-num {
+  width: 28px; height: 28px;
+  border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 12px;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+.vers-num { background: var(--vers-dim); color: var(--vers); }
+.novella-num { background: var(--novella-dim); color: var(--novella); }
+
+.section-title-wrap { flex: 1; }
+.section-title {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--text);
+}
+.section-subtitle {
+  font-size: 12px;
+  color: var(--text3);
+  margin-top: 2px;
+}
+
+.chevron {
+  width: 18px; height: 18px;
+  color: var(--text3);
+  transition: transform 0.25s ease;
+  flex-shrink: 0;
+}
+.section-card.open .chevron { transform: rotate(180deg); }
+
+.section-body {
+  display: none;
+  padding: 0 1.4rem 1.4rem;
+  border-top: 1px solid var(--border);
+}
+.section-card.open .section-body { display: block; }
+
+/* Note box */
+.note-box {
+  background: rgba(201,107,58,0.08);
+  border-left: 3px solid var(--accent);
+  border-radius: 0 8px 8px 0;
+  padding: 10px 14px;
+  margin: 14px 0 10px;
+  font-size: 13px;
+  color: #E8956A;
+  font-style: italic;
+}
+
+/* Content items */
+.item {
+  padding: 8px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 10px;
+  align-items: start;
+}
+.item:last-child { border-bottom: none; }
+
+.item-dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  margin-top: 8px;
+  flex-shrink: 0;
+}
+.vers-dot { background: var(--vers); opacity: 0.6; }
+.novella-dot { background: var(--novella); opacity: 0.6; }
+
+.item-text {
+  font-size: 14px;
+  color: var(--text2);
+  line-height: 1.65;
+}
+.item-text strong {
+  color: var(--text);
+  font-weight: 500;
+}
+
+.sub-list {
+  margin-top: 6px;
+  padding-left: 14px;
+  list-style: none;
+}
+.sub-list li {
+  font-size: 13px;
+  color: var(--text3);
+  padding: 3px 0;
+  position: relative;
+}
+.sub-list li::before {
+  content: '–';
+  position: absolute;
+  left: -14px;
+  color: var(--text3);
+}
+
+.example-tag {
+  display: inline-block;
+  font-size: 11px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 2px 8px;
+  margin-top: 4px;
+  color: var(--text3);
+  font-style: italic;
+}
+
+/* SUB-SECTIONS within a card */
+.sub-section {
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+.sub-section-title {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text3);
+  margin-bottom: 10px;
+}
+
+/* SABLON BOX */
+.template-box {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1.2rem;
+  margin-top: 1.5rem;
+}
+.template-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 14px;
+  color: var(--text2);
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.template-title::before {
+  content: '';
+  display: inline-block;
+  width: 20px; height: 1px;
+  background: var(--text3);
+}
+.template-line {
+  font-size: 13px;
+  color: var(--text3);
+  padding: 5px 0;
+  border-bottom: 1px dashed rgba(255,255,255,0.05);
+  line-height: 1.6;
+}
+.template-line:last-child { border-bottom: none; }
+.template-line em { color: var(--accent); font-style: normal; }
+
+/* EXPAND ALL */
+.controls-row {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-bottom: 1rem;
+}
+.ctrl-btn {
+  font-family: 'Outfit', sans-serif;
+  font-size: 12px;
+  padding: 6px 14px;
+  border-radius: 8px;
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--text3);
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.ctrl-btn:hover { color: var(--text2); border-color: rgba(255,255,255,0.15); }
+
+@media (max-width: 600px) {
+  .site-logo { font-size: 1.6rem; }
+  .tab-btn { font-size: 13px; padding: 8px 10px; }
+  .section-header { padding: 1rem; }
+  .section-body { padding: 0 1rem 1rem; }
+}
+</style>
+</head>
+<body>
+<div class="wrapper">
+
+  <header>
+    <div>
+      <div class="site-logo">Magyar <em>Érettségi</em></div>
+      <div class="site-sub">Közép szint · Elemzési szempontok</div>
+    </div>
+    <div class="header-badge">
+      <span class="badge-pill pill-vers">Verselemzés</span>
+      <span class="badge-pill pill-novella">Novellalemzés</span>
+    </div>
+  </header>
+
+  <div class="tab-bar">
+    <button class="tab-btn active-vers" onclick="switchTab('vers')">🎭 Verselemzés</button>
+    <button class="tab-btn" onclick="switchTab('novella')">📖 Novellalemzés</button>
+  </div>
+
+  <!-- ======================== VERS TAB ======================== -->
+  <div class="tab-panel active" id="tab-vers">
+    <div class="controls-row">
+      <button class="ctrl-btn" onclick="expandAll('vers')">Mind kinyit</button>
+      <button class="ctrl-btn" onclick="collapseAll('vers')">Mind becsuk</button>
+    </div>
+
+    <!-- 1 -->
+    <div class="section-card" data-tab="vers">
+      <div class="section-header" onclick="toggle(this)">
+        <span class="section-num vers-num">1</span>
+        <div class="section-title-wrap">
+          <div class="section-title">Szerző és korszak</div>
+          <div class="section-subtitle">Stílusirányzat, életmű-elhelyezés</div>
+        </div>
+        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="section-body">
+        <div class="note-box">Ne életrajzot írj – csak ami a vershez köthető!</div>
+        <div class="item"><span class="item-dot vers-dot"></span><div class="item-text"><strong>Mikor élt:</strong> hányadik század, melyik irodalmi korszak</div></div>
+        <div class="item"><span class="item-dot vers-dot"></span><div class="item-text"><strong>Stílusirányzat</strong> és miért:<ul class="sub-list"><li>Romantika – érzelmek, végletesség, természet-kultusz, nemzeti témák</li><li>Realizmus – valósághű ábrázolás, társadalomkritika, típusszereplők</li><li>Szimbolizmus – elvont szimbólumok, zeneiség, szinesztézia</li><li>Impresszionizmus – pillanat, érzéki benyomások, hangulat > cselekmény</li><li>Avantgárd – hagyomány tagadása, szabadvers, asszociatív logika</li></ul></div></div>
+        <div class="item"><span class="item-dot vers-dot"></span><div class="item-text"><strong>Főbb témái</strong> az életmű egészében (2–3 szó)</div></div>
+        <div class="item"><span class="item-dot vers-dot"></span><div class="item-text"><strong>Elhelyezés az életműben:</strong> korai / érett / kései korszak; melyik kötetből való</div></div>
+      </div>
+    </div>
+
+    <!-- 2 -->
+    <div class="section-card" data-tab="vers">
+      <div class="section-header" onclick="toggle(this)">
+        <span class="section-num vers-num">2</span>
+        <div class="section-title-wrap">
+          <div class="section-title">Keletkezés</div>
+          <div class="section-subtitle">Mikor, miért, hol jelent meg</div>
+        </div>
+        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="section-body">
+        <div class="note-box">A „miért" legalább annyira fontos, mint a „mikor"!</div>
+        <div class="item"><span class="item-dot vers-dot"></span><div class="item-text"><strong>Mikor:</strong> év / évtized, az életmű melyik szakasza</div></div>
+        <div class="item"><span class="item-dot vers-dot"></span><div class="item-text"><strong>Miért keletkezett:</strong><ul class="sub-list"><li>Személyes élmény: szerelem, veszteség, betegség, magány</li><li>Politikai esemény: forradalom, elnyomás, száműzetés</li><li>Irodalmi inspiráció: külföldi minta, más szerző hatása</li><li>Alkalmi vers: évforduló, megemlékezés, ajánlás</li></ul></div></div>
+        <div class="item"><span class="item-dot vers-dot"></span><div class="item-text"><strong>Hol jelent meg:</strong> folyóirat (pl. Nyugat), önálló kötet</div></div>
+      </div>
+    </div>
+
+    <!-- 3 -->
+    <div class="section-card" data-tab="vers">
+      <div class="section-header" onclick="toggle(this)">
+        <span class="section-num vers-num">3</span>
+        <div class="section-title-wrap">
+          <div class="section-title">Műfaj</div>
+          <div class="section-subtitle">Dal, óda, elégia, szonett és társaik</div>
+        </div>
+        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="section-body">
+        <div class="note-box">A műfaj meghatározza a hangvételt és a szerkezetet!</div>
+        <div class="item"><span class="item-dot vers-dot"></span><div class="item-text"><strong>Dal –</strong> rövid, zenei, érzelemkifejező; szerelmi vagy természeti témájú</div></div>
+        <div class="item"><span class="item-dot vers-dot"></span><div class="item-text"><strong>Óda –</strong> fennkölt hangvételű, magasztaló vers; istenhez, hazához, szerelemhez</div></div>
+        <div class="item"><span class="item-dot vers-dot"></span><div class="item-text"><strong>Himnusz –</strong> Istenhez / hazához szóló ünnepélyes, kérő-dicsőítő vers</div></div>
+        <div class="item"><span class="item-dot vers-dot"></span><div class="item-text"><strong>Elégia –</strong> szomorú hangvételű; elmúlásról, veszteségről, nosztalgiáról szól</div></div>
+        <div class="item"><span class="item-dot vers-dot"></span><div class="item-text"><strong>Szonett –</strong> 14 sor; 2 kvartett (4+4) + 2 tercett (3+3); csattanós zárlattal</div></div>
+        <div class="item"><span class="item-dot vers-dot"></span><div class="item-text"><strong>Rapszódia –</strong> heves érzelmek, változó hangvétel, szabad szerkezet</div></div>
+        <div class="item"><span class="item-dot vers-dot"></span><div class="item-text"><strong>Epigramma –</strong> rövid, csattanós, tömör gondolatot hordoz</div></div>
+        <div class="item"><span class="item-dot vers-dot"></span><div class="item-text"><strong>Meditatív líra –</strong> elmélkedő, filozofikus; nem érzelemkifejező, hanem gondolkodó</div></div>
+      </div>
+    </div>
+
+    <!-- 4 -->
+    <div class="section-card" data-tab="vers">
+      <div class="section-header" onclick="toggle(this)">
+        <span class="section-num vers-num">4</span>
+        <div class="section-title-wrap">
+          <div class="section-title">Téma és motívumok</div>
+          <div class="section-subtitle">Fő téma, visszatérő képek, üzenet</div>
+        </div>
+        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="section-body">
+        <div class="note-box">Téma = MIRŐL szól. Motívum = visszatérő kép. Üzenet = MIT akar mondani.</div>
+        <div class="item"><span class="item-dot vers-dot"></span><div class="item-text"><strong>Fő téma</strong> röviden (1–2 mondat)</div></div>
+        <div class="item"><span class="item-dot vers-dot"></span><div class="item-text"><strong>Motívumok</strong> – visszatérő szavak, képek:<ul class="sub-list"><li>Petőfi: szabadság, puszta, szerelem</li><li>Ady: hajó, vér, fekete szín (halál)</li><li>József Attila: anya, szegénység, magány</li></ul></div></div>
+        <div class="item"><span class="item-dot vers-dot"></span><div class="item-text"><strong>Lírai én</strong> – ki a vers megszólalója? mi a hangulata, állapota?</div></div>
+        <div class="item"><span class="item-dot vers-dot"></span><div class="item-text"><strong>Üzenet –</strong> általánosan emberi-e, vagy korfüggő?</div></div>
+      </div>
+    </div>
+
+    <!-- 5 -->
+    <div class="section-card" data-tab="vers">
+      <div class="section-header" onclick="toggle(this)">
+        <span class="section-num vers-num">5</span>
+        <div class="section-title-wrap">
+          <div class="section-title">Szerkezet</div>
+          <div class="section-subtitle">Tagolás, tartalmi ívek, szerkezeti sémák</div>
+        </div>
+        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="section-body">
+        <div class="note-box">Versszakonként haladj – mit mond az egyes egységekben, hogyan változik?</div>
+        <div class="item"><span class="item-dot vers-dot"></span><div class="item-text"><strong>Tagolás:</strong> hány versszak; egyenlő vagy különböző hosszúságúak</div></div>
+        <div class="item"><span class="item-dot vers-dot"></span><div class="item-text"><strong>Tartalmi szerkezet:</strong><ul class="sub-list"><li>Bevezetés – helyszín, hangulat megteremtése</li><li>Kibontakozás – a téma kifejtése, fokozódás</li><li>Tetőpont – legintenzívebb érzelmi/gondolati csúcs</li><li>Lezárás – összefoglalás, kérdés, váratlan fordulat</li></ul></div></div>
+        <div class="item"><span class="item-dot vers-dot"></span><div class="item-text"><strong>Szerkezeti sémák:</strong><ul class="sub-list"><li>Keretszerkezet – az első és utolsó versszak visszautal egymásra</li><li>Fokozás – egyre intenzívebbé váló érzelem vagy kép</li><li>Ellentétezés – két ellentétes állapot szembeállítása</li><li>Párhuzam – hasonló szerkezetű sorok ismétlése</li></ul></div></div>
+      </div>
+    </div>
+
+    <!-- 6 -->
+    <div class="section-card" data-tab="vers">
+      <div class="section-header" onclick="toggle(this)">
+        <span class="section-num vers-num">6</span>
+        <div class="section-title-wrap">
+          <div class="section-title">Verselési rendszer</div>
+          <div class="section-subtitle">Időmértékes, hangsúlyos, szimultán, rímek</div>
+        </div>
+        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="section-body">
+        <div class="note-box">Mindig indokold: miért illik ez a versforma a vers hangulatához?</div>
+
+        <div class="sub-section">
+          <div class="sub-section-title">Időmértékes (antik)</div>
+          <div class="item"><span class="item-dot vers-dot"></span><div class="item-text">Hosszú (–) és rövid (∪) szótagok váltakozása</div></div>
+          <div class="item"><span class="item-dot vers-dot"></span><div class="item-text"><strong>Lábak:</strong><ul class="sub-list"><li>Jambus ∪– · emelkedő; Ady kedvelt lába</li><li>Trocheus –∪ · ereszkedő, komoly; Arany balladái</li><li>Daktilus –∪∪ · lendületes; hexameter alapja</li><li>Spondeus –– · lassú, nehéz; nyomatékos pillanatok</li></ul></div></div>
+          <div class="item"><span class="item-dot vers-dot"></span><div class="item-text"><strong>Versformák:</strong> hexameter, disztichon, szapphói strófa</div></div>
+        </div>
+
+        <div class="sub-section">
+          <div class="sub-section-title">Hangsúlyos (magyaros)</div>
+          <div class="item"><span class="item-dot vers-dot"></span><div class="item-text">Hangsúlyos + hangsúlytalan szótagok ütemekben</div></div>
+          <div class="item"><span class="item-dot vers-dot"></span><div class="item-text"><strong>Felező tizenkettes</strong> – 6+6 szótagos sor (Arany, Petőfi)</div></div>
+          <div class="item"><span class="item-dot vers-dot"></span><div class="item-text"><strong>Felező nyolcas</strong> – 4+4 szótag (népdal, Petőfi dalai)</div></div>
+        </div>
+
+        <div class="sub-section">
+          <div class="sub-section-title">Szimultán</div>
+          <div class="item"><span class="item-dot vers-dot"></span><div class="item-text">Mindkét rendszer egyszerre – Petőfi és Arany mesterei</div></div>
+          <div class="item"><span class="item-dot vers-dot"></span><div class="item-text"><em class="example-tag">„Piros alma leesett a sárba" – hangsúlyos ÉS trocheikus</em></div></div>
+        </div>
+
+        <div class="sub-section">
+          <div class="sub-section-title">Rímek</div>
+          <div class="item"><span class="item-dot vers-dot"></span><div class="item-text"><strong>Páros</strong> aabb · <strong>Kereszt</strong> abab · <strong>Ölelkező</strong> abba</div></div>
+          <div class="item"><span class="item-dot vers-dot"></span><div class="item-text"><strong>Asszonánc / félrím –</strong> csak a magánhangzók egyeznek (Ady kedveli)</div></div>
+          <div class="item"><span class="item-dot vers-dot"></span><div class="item-text"><strong>Szabadvers –</strong> nincs sem rím, sem kötött mérték (József Attila kései versei)</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 7 -->
+    <div class="section-card" data-tab="vers">
+      <div class="section-header" onclick="toggle(this)">
+        <span class="section-num vers-num">7</span>
+        <div class="section-title-wrap">
+          <div class="section-title">Képi világ és stílusalakzatok</div>
+          <div class="section-subtitle">Szóképek, alakzatok, értelmezéssel</div>
+        </div>
+        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="section-body">
+        <div class="note-box">Mindig értelmezd is a képet – ne csak megnevezd!</div>
+
+        <div class="sub-section">
+          <div class="sub-section-title">Szóképek (trópusok)</div>
+          <div class="item"><span class="item-dot vers-dot"></span><div class="item-text"><strong>Metafora –</strong> névátvitel hasonlóság alapján; kötőszó nélkül <em class="example-tag">„szívem kőszikla"</em></div></div>
+          <div class="item"><span class="item-dot vers-dot"></span><div class="item-text"><strong>Hasonlat –</strong> mint / akár kötőszóval <em class="example-tag">„fehér, mint a hó"</em></div></div>
+          <div class="item"><span class="item-dot vers-dot"></span><div class="item-text"><strong>Megszemélyesítés –</strong> élettelen dolognak emberi tulajdonság <em class="example-tag">„a szél sír"</em></div></div>
+          <div class="item"><span class="item-dot vers-dot"></span><div class="item-text"><strong>Szimbólum –</strong> elvont fogalom érzéki képpel; az egész versre kiterjedhet<ul class="sub-list"><li>Ady: hajó = sors · pénz = Mammon · Hortobágy = elmaradottság</li></ul></div></div>
+          <div class="item"><span class="item-dot vers-dot"></span><div class="item-text"><strong>Allegória –</strong> végigvitt szimbólum; az egész mű szimbolikus értelemmel bír</div></div>
+          <div class="item"><span class="item-dot vers-dot"></span><div class="item-text"><strong>Szinesztézia –</strong> érzékterületek keveredése <em class="example-tag">„hangos kék szín"</em></div></div>
+          <div class="item"><span class="item-dot vers-dot"></span><div class="item-text"><strong>Oxymoron –</strong> ellentétes fogalmak összekapcsolása <em class="example-tag">„édes fájdalom"</em></div></div>
+        </div>
+
+        <div class="sub-section">
+          <div class="sub-section-title">Alakzatok (figurák)</div>
+          <div class="item"><span class="item-dot vers-dot"></span><div class="item-text"><strong>Anafora –</strong> sorok azonos szóval kezdődnek → nyomatékosítás, ritmus</div></div>
+          <div class="item"><span class="item-dot vers-dot"></span><div class="item-text"><strong>Kostői kérdés –</strong> nem vár választ; gondolkodásra késztet</div></div>
+          <div class="item"><span class="item-dot vers-dot"></span><div class="item-text"><strong>Ellipszis –</strong> kihagyás; hiányos mondat → sebesség, feszültség</div></div>
+          <div class="item"><span class="item-dot vers-dot"></span><div class="item-text"><strong>Inverzió –</strong> szórend felcserélése → kiemelés, archaizálás</div></div>
+          <div class="item"><span class="item-dot vers-dot"></span><div class="item-text"><strong>Fokozás (gradáció) –</strong> egyre erősödő felsorolás</div></div>
+          <div class="item"><span class="item-dot vers-dot"></span><div class="item-text"><strong>Apostrophe –</strong> jelen nem lévő személyt / tárgyat szólít meg a lírai én</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 8 -->
+    <div class="section-card" data-tab="vers">
+      <div class="section-header" onclick="toggle(this)">
+        <span class="section-num vers-num">8</span>
+        <div class="section-title-wrap">
+          <div class="section-title">Hangulat és hangnem</div>
+          <div class="section-subtitle">Alaphangulat, változás, hangnem típusok</div>
+        </div>
+        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="section-body">
+        <div class="note-box">A hangulat változhat a vers folyamán – ezt is jelöld!</div>
+        <div class="item"><span class="item-dot vers-dot"></span><div class="item-text"><strong>Alaphangulat:</strong> szomorú / vidám / elégikus / fájdalmas / dühös / fennkölt / játékos</div></div>
+        <div class="item"><span class="item-dot vers-dot"></span><div class="item-text"><strong>Hangnem:</strong> személyes / tárgyilagos / ironikus / szatirikus / meghitt / ünnepélyes</div></div>
+        <div class="item"><span class="item-dot vers-dot"></span><div class="item-text"><strong>Hangulat ívei:</strong><ul class="sub-list"><li>Elégikus → reménytelen → elfogadó (József Attila kései versek)</li><li>Sötét, vívódó → nyitott végű (Ady)</li><li>Derűs, optimista végkicsengés (Petőfi)</li></ul></div></div>
+      </div>
+    </div>
+
+    <!-- 9 -->
+    <div class="section-card" data-tab="vers">
+      <div class="section-header" onclick="toggle(this)">
+        <span class="section-num vers-num">9</span>
+        <div class="section-title-wrap">
+          <div class="section-title">Értelmezés és üzenet</div>
+          <div class="section-subtitle">Mondanivaló, kapcsolódások, elhelyezés</div>
+        </div>
+        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="section-body">
+        <div class="note-box">Ez a legfontosabb rész – itt mutatkozik meg, hogy valóban érted-e a verset.</div>
+        <div class="item"><span class="item-dot vers-dot"></span><div class="item-text"><strong>Fő mondanivaló</strong> 1–3 mondatban összefoglalva</div></div>
+        <div class="item"><span class="item-dot vers-dot"></span><div class="item-text"><strong>Kapcsolat a szerző életéhez / korához</strong></div></div>
+        <div class="item"><span class="item-dot vers-dot"></span><div class="item-text"><strong>Ma is érvényes-e?</strong> – általánosan emberi vagy korfüggő</div></div>
+        <div class="item"><span class="item-dot vers-dot"></span><div class="item-text"><strong>Elhelyezés az irodalomban:</strong> hasonló versek más szerzőktől; melyik hagyományhoz kapcsolódik</div></div>
+      </div>
+    </div>
+
+    <!-- SABLON -->
+    <div class="template-box">
+      <div class="template-title">Esszé-sablon – verselemzéshez</div>
+      <div class="template-line"><em>Bevezetés:</em> [Szerző neve] [mű címe] c. versét [mikor] írta. A vers [műfaj], stílusirányzata [irányzat], mivel [1-2 jellemző].</div>
+      <div class="template-line"><em>Keletkezés:</em> A mű keletkezésének hátterében [ok] áll. [Kötetben / folyóiratban] jelent meg.</div>
+      <div class="template-line"><em>Téma:</em> A vers fő témája [téma]. A lírai én [állapot], és [mit fejez ki].</div>
+      <div class="template-line"><em>Szerkezet:</em> A vers [hány] versszakból áll. Az első versszakban [mit], a középső részben [mit], végül [hogyan zárul].</div>
+      <div class="template-line"><em>Verselés:</em> A vers [verselési rendszer], [mérték / ütem] lábakkal. Rímképlete [rímséma].</div>
+      <div class="template-line"><em>Képi világ:</em> A legfontosabb stilisztikai eszköz a [kép neve], például: [idézet]. Ez [mit jelent / miért hatásos].</div>
+      <div class="template-line"><em>Üzenet:</em> A vers legfontosabb mondanivalója [összefoglalás]. Ez [ma is érvényes, mert...].</div>
+    </div>
+  </div>
+
+  <!-- ======================== NOVELLA TAB ======================== -->
+  <div class="tab-panel" id="tab-novella">
+    <div class="controls-row">
+      <button class="ctrl-btn" onclick="expandAll('novella')">Mind kinyit</button>
+      <button class="ctrl-btn" onclick="collapseAll('novella')">Mind becsuk</button>
+    </div>
+
+    <!-- 1 -->
+    <div class="section-card" data-tab="novella">
+      <div class="section-header" onclick="toggle(this)">
+        <span class="section-num novella-num">1</span>
+        <div class="section-title-wrap">
+          <div class="section-title">Szerző bemutatása</div>
+          <div class="section-subtitle">Korszak, műfaj, stílusirányzat</div>
+        </div>
+        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="section-body">
+        <div class="note-box">3–5 mondat elég – ne életrajzot írj, hanem a műhöz kapcsolódó lényeget!</div>
+        <div class="item"><span class="item-dot novella-dot"></span><div class="item-text"><strong>Mikor élt?</strong> – hányadik század, melyik korszak (pl. reformkor, modernizmus)</div></div>
+        <div class="item"><span class="item-dot novella-dot"></span><div class="item-text"><strong>Milyen műfajban alkotott?</strong> – líra / epika / dráma, esetleg több műfaj</div></div>
+        <div class="item"><span class="item-dot novella-dot"></span><div class="item-text"><strong>Stílusirányzat</strong> és miért:<ul class="sub-list"><li>Realizmus – valósághű ábrázolás, társadalomkritika, típusszereplők</li><li>Romantika – érzelmek, végletesség, nemzeti témák, természet-kultusz</li><li>Szimbolizmus – elvont szimbólumok, zeneiség, sejtelmes hangulat</li><li>Impresszionizmus – pillanatképek, érzéki benyomások</li><li>Népi realizmus – népi élet, parasztábrázolás, szociális érzékenység</li></ul></div></div>
+        <div class="item"><span class="item-dot novella-dot"></span><div class="item-text"><strong>Fontosabb más művei</strong> (2–3 cím) – elhelyezi a szerzőt</div></div>
+      </div>
+    </div>
+
+    <!-- 2 -->
+    <div class="section-card" data-tab="novella">
+      <div class="section-header" onclick="toggle(this)">
+        <span class="section-num novella-num">2</span>
+        <div class="section-title-wrap">
+          <div class="section-title">Keletkezés</div>
+          <div class="section-subtitle">Mikor, miért, fogadtatás</div>
+        </div>
+        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="section-body">
+        <div class="note-box">A „miért" legalább olyan fontos, mint a „mikor"!</div>
+        <div class="item"><span class="item-dot novella-dot"></span><div class="item-text"><strong>Mikor:</strong> év, évtized, az életmű melyik szakasza (korai / érett / kései)</div></div>
+        <div class="item"><span class="item-dot novella-dot"></span><div class="item-text"><strong>Miért keletkezett:</strong><ul class="sub-list"><li>Személyes élmény (szerelem, veszteség, betegség, száműzetés)</li><li>Társadalmi-politikai esemény (forradalom, háború, cenzúra)</li><li>Irodalmi hatás (más szerző műve, külföldi minta)</li></ul></div></div>
+        <div class="item"><span class="item-dot novella-dot"></span><div class="item-text"><strong>Hol jelent meg először?</strong> – folyóirat, kötet, önálló mű</div></div>
+        <div class="item"><span class="item-dot novella-dot"></span><div class="item-text"><strong>Korabeli fogadtatás?</strong> – botrány, siker, cenzúra</div></div>
+      </div>
+    </div>
+
+    <!-- 3 -->
+    <div class="section-card" data-tab="novella">
+      <div class="section-header" onclick="toggle(this)">
+        <span class="section-num novella-num">3</span>
+        <div class="section-title-wrap">
+          <div class="section-title">Címmagyarázat</div>
+          <div class="section-subtitle">Mit vársz vs. mire utal valójában</div>
+        </div>
+        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="section-body">
+        <div class="note-box">Mindig két lépés: mit VÁRSZ a cím alapján → mire VALÓJÁBAN utal a mű ismeretében.</div>
+        <div class="item"><span class="item-dot novella-dot"></span><div class="item-text"><strong>Mit sugall első olvasásra?</strong> – milyen témát, hangulatot, műfajt sejtet</div></div>
+        <div class="item"><span class="item-dot novella-dot"></span><div class="item-text"><strong>Mire utal valójában:</strong><ul class="sub-list"><li>Szereplő neve → sorsszimbólum, típus, társadalmi helyzet</li><li>Helyszín neve → szimbolikus tér (börtön / menedék / honvágy)</li><li>Elvont fogalom → a mű fő témája, erkölcsi kérdése</li><li>Idézet / allúzió → más műre, Bibliára, közmondásra utal</li></ul></div></div>
+        <div class="item"><span class="item-dot novella-dot"></span><div class="item-text"><strong>Feszültség cím és tartalom között?</strong> – irónia, csapda, meglepetés</div></div>
+      </div>
+    </div>
+
+    <!-- 4 -->
+    <div class="section-card" data-tab="novella">
+      <div class="section-header" onclick="toggle(this)">
+        <span class="section-num novella-num">4</span>
+        <div class="section-title-wrap">
+          <div class="section-title">Téma</div>
+          <div class="section-subtitle">Fő téma, motívumok, üzenet</div>
+        </div>
+        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="section-body">
+        <div class="note-box">Téma = MIRŐL szól. Üzenet = MIT mond róla.</div>
+        <div class="item"><span class="item-dot novella-dot"></span><div class="item-text"><strong>Fő téma</strong> röviden – pl. szerelem és elhagyatottság / egyén vs. társadalom</div></div>
+        <div class="item"><span class="item-dot novella-dot"></span><div class="item-text"><strong>Melléktemák, motívumok</strong> – visszatérő képek, fogalmak</div></div>
+        <div class="item"><span class="item-dot novella-dot"></span><div class="item-text"><strong>Üzenet</strong> – mit akar az író kifejezni, megmutatni, megváltoztatni</div></div>
+        <div class="item"><span class="item-dot novella-dot"></span><div class="item-text"><strong>Ma is érvényes-e?</strong> – általánosan emberi vagy korszakhoz kötött</div></div>
+      </div>
+    </div>
+
+    <!-- 5 -->
+    <div class="section-card" data-tab="novella">
+      <div class="section-header" onclick="toggle(this)">
+        <span class="section-num novella-num">5</span>
+        <div class="section-title-wrap">
+          <div class="section-title">Helyszín</div>
+          <div class="section-subtitle">Konkrét és szimbolikus tér</div>
+        </div>
+        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="section-body">
+        <div class="note-box">Kérdezd meg magadtól: miért pont ITT játszódik? Véletlenszerű vagy szimbolikus?</div>
+        <div class="item"><span class="item-dot novella-dot"></span><div class="item-text"><strong>Konkrét helyszín</strong> – ország, város, épület, szoba</div></div>
+        <div class="item"><span class="item-dot novella-dot"></span><div class="item-text"><strong>Szimbolikus jelentés:</strong><ul class="sub-list"><li>Zárt tér (börtön, szoba) → bezártság, elnyomás, magány</li><li>Nyílt tér (puszta, tenger, hegy) → szabadság, végtelenség</li><li>Város vs. vidék → modernizáció, gyökerektől való elszakadás</li><li>Romok, természet → mulandóság, pusztulás</li></ul></div></div>
+        <div class="item"><span class="item-dot novella-dot"></span><div class="item-text"><strong>Változik-e a helyszín?</strong> → menekülés, fejlődés, visszatérés</div></div>
+      </div>
+    </div>
+
+    <!-- 6 -->
+    <div class="section-card" data-tab="novella">
+      <div class="section-header" onclick="toggle(this)">
+        <span class="section-num novella-num">6</span>
+        <div class="section-title-wrap">
+          <div class="section-title">Időpont</div>
+          <div class="section-subtitle">Időtoposz, elbeszélt idő, időkezelés</div>
+        </div>
+        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="section-body">
+        <div class="note-box">Három szint: MIKOR játszódik · MENNYI ideig · HOGYAN telik az idő.</div>
+        <div class="item"><span class="item-dot novella-dot"></span><div class="item-text"><strong>Történelmi idő</strong> – melyik korszakban, van-e konkrét évszám</div></div>
+        <div class="item"><span class="item-dot novella-dot"></span><div class="item-text"><strong>Időtoposz – szimbolikus időképek:</strong><ul class="sub-list"><li>Hajnal = remény, újrakezdés</li><li>Éjszaka = halál, félelem, titok</li><li>Tavasz = újjászületés · Ősz = elmúlás · Tél = pusztaság</li></ul></div></div>
+        <div class="item"><span class="item-dot novella-dot"></span><div class="item-text"><strong>Elbeszélt idő</strong> – mennyi idő alatt játszódik le a cselekmény</div></div>
+        <div class="item"><span class="item-dot novella-dot"></span><div class="item-text"><strong>Időkezelés</strong> – lineáris / visszaemlékezéses / párhuzamos idősíkok</div></div>
+      </div>
+    </div>
+
+    <!-- 7 -->
+    <div class="section-card" data-tab="novella">
+      <div class="section-header" onclick="toggle(this)">
+        <span class="section-num novella-num">7</span>
+        <div class="section-title-wrap">
+          <div class="section-title">Szerkezet</div>
+          <div class="section-subtitle">5 fázis + szerkezeti sémák</div>
+        </div>
+        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="section-body">
+        <div class="note-box">Minden ponthoz írj EGY mondatot, ami összefoglalja, mi történik.</div>
+        <div class="item"><span class="item-dot novella-dot"></span><div class="item-text"><strong>Bevezetés –</strong> helyszín, szereplők, alaphelyzet bemutatása</div></div>
+        <div class="item"><span class="item-dot novella-dot"></span><div class="item-text"><strong>Bonyodalom –</strong> mi indítja el a konfliktust, mi zavarja meg az egyensúlyt</div></div>
+        <div class="item"><span class="item-dot novella-dot"></span><div class="item-text"><strong>Kibontakozás –</strong> hogyan mélyül a konfliktus; fordulatok, akadályok</div></div>
+        <div class="item"><span class="item-dot novella-dot"></span><div class="item-text"><strong>Tetőpont –</strong> a feszültség legmagasabb pontja; döntő pillanat</div></div>
+        <div class="item"><span class="item-dot novella-dot"></span><div class="item-text"><strong>Megoldás –</strong> hogyan oldódik (vagy NEM) meg a konfliktus; végkicsengés</div></div>
+        <div class="item"><span class="item-dot novella-dot"></span><div class="item-text"><strong>Sémák:</strong><ul class="sub-list"><li>Lineáris – időrendben halad előre</li><li>Keretszerkezet – a vég visszautal a kezdetre</li><li>In medias res – a cselekmény közepébe vág, visszaemlékezéssel egészül ki</li><li>Nyílt befejezés – az olvasóra bízza az értelmezést</li></ul></div></div>
+      </div>
+    </div>
+
+    <!-- 8 -->
+    <div class="section-card" data-tab="novella">
+      <div class="section-header" onclick="toggle(this)">
+        <span class="section-num novella-num">8</span>
+        <div class="section-title-wrap">
+          <div class="section-title">Szereplők jellemzése</div>
+          <div class="section-subtitle">Névszimbolika, jellemtípus, viszonyrendszer</div>
+        </div>
+        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="section-body">
+        <div class="note-box">Minden főszereplőre: KI ő · HOL helyezkedik el társadalmilag · MILYEN · hogyan VISZONYUL a többiekhez.</div>
+        <div class="item"><span class="item-dot novella-dot"></span><div class="item-text"><strong>Névszimbolika –</strong> mit sugall a neve <em class="example-tag">Édes Anna: „édes" és a valódi sors ellentéte – irónia</em></div></div>
+        <div class="item"><span class="item-dot novella-dot"></span><div class="item-text"><strong>Társadalmi helyzet –</strong> nemes / polgár / cseléd / értelmiségi; gazdag vagy szegény</div></div>
+        <div class="item"><span class="item-dot novella-dot"></span><div class="item-text"><strong>Jellemtípus:</strong><ul class="sub-list"><li>Statikus – végig ugyanolyan (típusszereplő, pl. Jókai hősei)</li><li>Dinamikus – fejlődik, változik, megvilágosodik vagy elbukik</li></ul></div></div>
+        <div class="item"><span class="item-dot novella-dot"></span><div class="item-text"><strong>Egymáshoz való viszony:</strong><ul class="sub-list"><li>Állandó: barátság, szerelem, ellenségesség, alá-fölérendeltség</li><li>Változó: fordulópontok, árulás, megbocsátás, eltávolodás</li></ul></div></div>
+        <div class="item"><span class="item-dot novella-dot"></span><div class="item-text"><strong>Megmutatkozás –</strong> szavak (párbeszéd, belső monológ) vs. tettek / gesztusok</div></div>
+      </div>
+    </div>
+
+    <!-- 9 -->
+    <div class="section-card" data-tab="novella">
+      <div class="section-header" onclick="toggle(this)">
+        <span class="section-num novella-num">9</span>
+        <div class="section-title-wrap">
+          <div class="section-title">Stílus és elbeszélői mód</div>
+          <div class="section-subtitle">Stílusirányzat · narrátor · pártállás</div>
+        </div>
+        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="section-body">
+        <div class="note-box">Bizonyítsd be a stílusirányzatot – ne csak megnevezd!</div>
+
+        <div class="sub-section">
+          <div class="sub-section-title">a) Stílusirányzat</div>
+          <div class="item"><span class="item-dot novella-dot"></span><div class="item-text"><strong>Realizmus –</strong> típusszereplők, valósághű társadalomábrázolás, szociális kritika</div></div>
+          <div class="item"><span class="item-dot novella-dot"></span><div class="item-text"><strong>Romantika –</strong> rendkívüli hős, természet mint hangulatteremtő, végletesség</div></div>
+          <div class="item"><span class="item-dot novella-dot"></span><div class="item-text"><strong>Szimbolizmus –</strong> szimbólumok, zeneiség, homályos képek, elvágyódás</div></div>
+          <div class="item"><span class="item-dot novella-dot"></span><div class="item-text"><strong>Impresszionizmus –</strong> pillanat megragadása, érzéki benyomások, hangulat > cselekmény</div></div>
+        </div>
+
+        <div class="sub-section">
+          <div class="sub-section-title">b) Elbeszélés módja</div>
+          <div class="item"><span class="item-dot novella-dot"></span><div class="item-text"><strong>Ki meséli?</strong><ul class="sub-list"><li>E/1 én-elbeszélő → szubjektív, belülről látjuk az eseményeket</li><li>E/3 mindentudó → rálát minden szereplőre, objektívabb</li><li>E/3 korlátozott → csak egy szereplő szemszögéből</li></ul></div></div>
+          <div class="item"><span class="item-dot novella-dot"></span><div class="item-text"><strong>Közlési módok:</strong><ul class="sub-list"><li>Narráció – eseményeket mond el, összefoglalja az időt</li><li>Leírás – helyszínt, személyt, hangulatot fest</li><li>Párbeszéd – szereplők szóváltása; felfedi jellemet és viszonyt</li><li>Belső monológ – szereplő belső gondolatai, érzései</li></ul></div></div>
+          <div class="item"><span class="item-dot novella-dot"></span><div class="item-text"><strong>Kinek a pártján áll az író?</strong><ul class="sub-list"><li>Azonosul – szimpatikus beállítás, igazoló kommentárok</li><li>Kritikus – irónia, szatíra, kommentár nélküli ábrázolás</li><li>Objektív – nem ítél, az olvasóra bízza a döntést</li></ul></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 10 -->
+    <div class="section-card" data-tab="novella">
+      <div class="section-header" onclick="toggle(this)">
+        <span class="section-num novella-num">10</span>
+        <div class="section-title-wrap">
+          <div class="section-title">Hasonlóság más művekkel</div>
+          <div class="section-subtitle">Téma, szereplőtípus, szimbolika alapján</div>
+        </div>
+        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="section-body">
+        <div class="note-box">Elég 1–2 párhuzam, de meg kell magyarázni a kapcsolatot – ne csak felsorolj!</div>
+        <div class="item"><span class="item-dot novella-dot"></span><div class="item-text"><strong>Azonos téma –</strong> más mű is foglalkozik hasonló kérdéssel</div></div>
+        <div class="item"><span class="item-dot novella-dot"></span><div class="item-text"><strong>Azonos szereplőtípus –</strong> pl. áldozatból tettes váló nő <em class="example-tag">Édes Anna ~ Hedda Gabler</em></div></div>
+        <div class="item"><span class="item-dot novella-dot"></span><div class="item-text"><strong>Azonos konfliktus –</strong> egyén vs. társadalom <em class="example-tag">Anna Karenina, Nóra, Édes Anna</em></div></div>
+        <div class="item"><span class="item-dot novella-dot"></span><div class="item-text"><strong>Ellentétes mű –</strong> optimista vs. pesszimista végkicsengés azonos témában</div></div>
+      </div>
+    </div>
+
+    <!-- SABLON -->
+    <div class="template-box">
+      <div class="template-title">Esszé-sablon – novellalemzéshez</div>
+      <div class="template-line"><em>Bevezetés:</em> [Szerző neve] [mű címe] c. novelláját [mikor] írta. Stílusirányzata [irányzat], mivel [1-2 jellemző].</div>
+      <div class="template-line"><em>Keletkezés:</em> A mű keletkezésének hátterében [ok] áll. [Kötetben / folyóiratban] jelent meg.</div>
+      <div class="template-line"><em>Cím:</em> A cím elsőre [mit sugall], azonban a mű ismeretében [mire utal valójában].</div>
+      <div class="template-line"><em>Téma:</em> A novella fő témája [téma]. Az író üzenete: [üzenet].</div>
+      <div class="template-line"><em>Szerkezet:</em> A mű [linearisan / keretszerkezetben] épül fel. A tetőpontot [esemény] jelenti.</div>
+      <div class="template-line"><em>Szereplők:</em> A főhős [neve] [társadalmi helyzet], aki [jellemvonások]. [Statikus / dinamikus] szereplő.</div>
+      <div class="template-line"><em>Stílus:</em> Az elbeszélő [E/1 / E/3], [milyen közlési módokat alkalmaz]. Az író [kinek a pártján áll].</div>
+      <div class="template-line"><em>Összefoglalás:</em> A novella fő mondanivalója [összefoglalás]. Hasonló témát dolgoz fel [párhuzam].</div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+function toggle(header) {
+  const card = header.parentElement;
+  card.classList.toggle('open');
+}
+
+function switchTab(tab) {
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  document.getElementById('tab-' + tab).classList.add('active');
+
+  document.querySelectorAll('.tab-btn').forEach(b => {
+    b.classList.remove('active-vers', 'active-novella');
+  });
+  const btns = document.querySelectorAll('.tab-btn');
+  if (tab === 'vers') btns[0].classList.add('active-vers');
+  else btns[1].classList.add('active-novella');
+}
+
+function expandAll(tab) {
+  document.querySelectorAll(`.section-card[data-tab="${tab}"]`).forEach(c => c.classList.add('open'));
+}
+
+function collapseAll(tab) {
+  document.querySelectorAll(`.section-card[data-tab="${tab}"]`).forEach(c => c.classList.remove('open'));
+}
+</script>
+</body>
+</html>
